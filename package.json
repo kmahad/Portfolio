@@ -1,0 +1,18 @@
+{
+  "name": "ahad-portfolio",
+  "version": "1.0.0",
+  "description": "K Mohammed Ahad - Interactive UI/UX Portfolio",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx serve ."
+  },
+  "keywords": [
+    "portfolio",
+    "ui-ux",
+    "html",
+    "css",
+    "javascript"
+  ],
+  "author": "K Mohammed Ahad",
+  "license": "ISC"
+}

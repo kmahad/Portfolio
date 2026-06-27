@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K Mohammed Ahad | UI & UX Developer Portfolio</title>
+  <meta name="description" content="Professional portfolio of K Mohammed Ahad, featuring projects, web development skills in React, Python, JavaScript, and an interactive UI/UX playground.">
+  <meta name="keywords" content="K Mohammed Ahad, MCA, Portfolio, Web Developer, React Developer, UI UX Developer, Frontend Engineer">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Custom Pointer Cursor -->
+  <div class="custom-cursor-dot" id="cursor-dot"></div>
+  <div class="custom-cursor-ring" id="cursor-ring"></div>
+
+  <!-- Interactive Canvas Background -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Glowing background blobs -->
+  <div class="glow-overlay"></div>
+  <div class="glow-overlay-2"></div>
+
+  <!-- Header Navigation -->
+  <header id="header">
+    <div class="navbar-container">
+      <a href="#home" class="logo" id="nav-logo">KM Ahad</a>
+      
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
+        &#9776;
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#ui-lab" class="nav-link">UI UX Lab</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li class="nav-actions">
+          <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Light/Dark Theme">
+            <svg id="theme-toggle-dark-icon" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+            </svg>
+            <svg id="theme-toggle-light-icon" viewBox="0 0 20 20" fill="currentColor" style="display: none;">
+              <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.46 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+            </svg>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION -->
+  <section class="hero-section" id="home">
+    <div class="hero-content">
+      <span class="hero-subtitle">Welcome to my Space</span>
+      <h1 class="hero-title">I am <span class="colored">K M Ahad</span></h1>
+      <div class="typewriter-container">
+        Creative <span id="typewriter" class="typewriter-cursor"></span>
+      </div>
+      <p class="hero-desc">
+        A highly motivated developer focusing on creating engaging UI/UX interfaces and robust frontend logic. Currently pursuing Master of Computer Applications (MCA) at BMS College of Engineering.
+      </p>
+      
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary">Let's Connect</a>
+        <a href="javascript:window.print()" class="btn btn-secondary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 2px; vertical-align: middle;">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Print Resume
+        </a>
+      </div>
+
+      <div class="hero-socials">
+        <a href="https://github.com/kmahad" target="_blank" class="hero-social-link" aria-label="GitHub">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/k-mohammed-ahad-03590323" target="_blank" class="hero-social-link" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+          </svg>
+        </a>
+        <a href="mailto:kmahad8050@gmail.com" class="hero-social-link" aria-label="Email">
+          <svg viewBox="0 0 24 24">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-avatar-wrapper">
+        <div class="avatar-ring"></div>
+        <div class="avatar-ring-2"></div>
+        <div class="avatar-box">
+          <span class="avatar-monogram">KMA</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT SECTION -->
+  <section class="about-section id-reveal" id="about">
+    <div class="section-header">
+      <h2>About Me</h2>
+      <p>My Background & Aspirations</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="glass-panel about-left">
+        <h3>Creative Thinker & Developer</h3>
+        <p>
+          I am a passionate postgraduate student aiming to deliver modern, sleek, and high-performance digital experiences. My goal is to work in a dynamic, growth-oriented environment where I can continuously build my technical and design capabilities.
+        </p>
+        <p>
+          Having a background in computer applications, I combine structured coding logic with visual elements, aiming to solve complex problems and design elegant products.
+        </p>
+        
+        <ul class="about-details-list">
+          <li>
+            <strong>Location</strong>
+            <span>Karnataka, India</span>
+          </li>
+          <li>
+            <strong>Email</strong>
+            <span>kmahad8050@gmail.com</span>
+          </li>
+          <li>
+            <strong>Education</strong>
+            <span>MCA (Pursuing)</span>
+          </li>
+          <li>
+            <strong>Languages</strong>
+            <span>English, Hindi, Kannada, Urdu</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="glass-panel about-right">
+        <div class="quote-panel">
+          "Design is not just what it looks like and feels like. Design is how it works."
+          <br><br>
+          <span style="font-weight: 600; font-size: 0.95rem; font-style: normal; color: var(--secondary-accent);">— Steve Jobs</span>
+        </div>
+        <p style="margin-top: 1.5rem; color: var(--text-secondary); line-height: 1.7;">
+          I focus on clean layout systems, curated colors, and micro-interactions. A portfolio isn't just a resume on a screen—it's an interactive experience that demonstrates attention to details, layout stability, and coding excellence.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SKILLS SECTION -->
+  <section class="id-reveal" id="skills">
+    <div class="section-header">
+      <h2>My Skill Set</h2>
+      <p>Technical Expertise & Tools</p>
+    </div>
+
+    <div class="skills-container">
+      <!-- Web Dev -->
+      <div class="glass-panel skill-card" data-tilt>
+        <h3>
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+          Web Development
+        </h3>
+        <div class="skill-list">
+          <div class="skill-item">
+            <div class="skill-name-percentage">
+              <span class="skill-name">React.js</span>
+              <span class="skill-level">80%</span>
+            </div>
+            <div class="skill-bar-wrapper">
+              <div class="skill-bar-fill" data-percent="80%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name-percentage">
+              <span class="skill-name">HTML5 / CSS3</span>
+              <span class="skill-level">90%</span>
+            </div>
+            <div class="skill-bar-wrapper">
+              <div class="skill-bar-fill" data-percent="90%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name-percentage">
+              <span class="skill-name">SQL Databases</span>
+              <span class="skill-level">70%</span>
+            </div>
+            <div class="skill-bar-wrapper">
+              <div class="skill-bar-fill" data-percent="70%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Programming -->
+      <div class="glass-panel skill-card" data-tilt>
+        <h3>
+          <svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+          Programming
+        </h3>
+        <div class="skill-list">
+          <div class="skill-item">
+            <div class="skill-name-percentage">
+              <span class="skill-name">JavaScript</span>
+              <span class="skill-level">85%</span>
+            </div>
+            <div class="skill-bar-wrapper">
+              <div class="skill-bar-fill" data-percent="85%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name-percentage">
+              <span class="skill-name">Python</span>
+              <span class="skill-level">75%</span>
+            </div>
+            <div class="skill-bar-wrapper">
+              <div class="skill-bar-fill" data-percent="75%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name-percentage">
+              <span class="skill-name">C Language</span>
+              <span class="skill-level">65%</span>
+            </div>
+            <div class="skill-bar-wrapper">
+              <div class="skill-bar-fill" data-percent="65%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Soft Skills -->
+      <div class="glass-panel skill-card" data-tilt>
+        <h3>
+          <svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6C8.62 12.02 8 10.59 8 9c0-2.21 1.79-4 4-4s4 1.79 4 4c0 1.59-.62 3.02-1.15 4.1z"/></svg>
+          Soft Skills
+        </h3>
+        <div class="skill-list">
+          <div class="skill-item">
+            <div class="skill-name-percentage">
+              <span class="skill-name">Problem Solving</span>
+              <span class="skill-level">90%</span>
+            </div>
+            <div class="skill-bar-wrapper">
+              <div class="skill-bar-fill" data-percent="90%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name-percentage">
+              <span class="skill-name">Adaptability</span>
+              <span class="skill-level">85%</span>
+            </div>
+            <div class="skill-bar-wrapper">
+              <div class="skill-bar-fill" data-percent="85%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name-percentage">
+              <span class="skill-name">Communication</span>
+              <span class="skill-level">80%</span>
+            </div>
+            <div class="skill-bar-wrapper">
+              <div class="skill-bar-fill" data-percent="80%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. EDUCATION TIMELINE -->
+  <section class="id-reveal" id="education">
+    <div class="section-header">
+      <h2>Education History</h2>
+      <p>My Academic Milestones</p>
+    </div>
+
+    <div class="timeline-wrapper">
+      
+      <!-- MCA -->
+      <div class="timeline-item">
+        <span class="timeline-date">2025 – Present</span>
+        <div class="glass-panel timeline-content">
+          <h3>Master of Computer Application</h3>
+          <h4>BMS College of Engineering</h4>
+          <span class="timeline-score">CGPA: 7.87</span>
+        </div>
+      </div>
+
+      <!-- BCA -->
+      <div class="timeline-item">
+        <span class="timeline-date">2022 – 2025</span>
+        <div class="glass-panel timeline-content">
+          <h3>Bachelor of Computer Applications</h3>
+          <h4>IMJ Institute of Science and Commerce, Moodlakatte</h4>
+          <span class="timeline-score">CGPA: 6.91</span>
+        </div>
+      </div>
+
+      <!-- PU -->
+      <div class="timeline-item">
+        <span class="timeline-date">2020 – 2022</span>
+        <div class="glass-panel timeline-content">
+          <h3>Pre-University Education (EBAS)</h3>
+          <h4>Sri Venkataramana PU College, Kundapura</h4>
+          <span class="timeline-score">Percentage: 80.83%</span>
+        </div>
+      </div>
+
+      <!-- SSLC -->
+      <div class="timeline-item">
+        <span class="timeline-date">2017 – 2020</span>
+        <div class="glass-panel timeline-content">
+          <h3>SSLC</h3>
+          <h4>Sri Venkataramana English Medium High School, Kundapura</h4>
+          <span class="timeline-score">Percentage: 76.8%</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. INTERACTIVE UI UX LAB -->
+  <section class="id-reveal" id="ui-lab">
+    <div class="section-header">
+      <h2>UI / UX Lab</h2>
+      <p>Play with the variables. Live CSS render showcase.</p>
+    </div>
+
+    <div class="glass-panel lab-container">
+      <div class="lab-controls">
+        <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Controls</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">
+          Tweak these controls to customize the look of the card panel on the right. This is a demonstration of pure-CSS and JS binding.
+        </p>
+
+        <div class="lab-control-group">
+          <label>Glassmorphism Blur: <span id="val-blur">10px</span></label>
+          <input type="range" class="lab-slider" id="control-blur" min="0" max="30" value="10">
+        </div>
+
+        <div class="lab-control-group">
+          <label>Card Glow Strength: <span id="val-glow">0.3</span></label>
+          <input type="range" class="lab-slider" id="control-glow" min="0" max="1" step="0.1" value="0.3">
+        </div>
+
+        <div class="lab-control-group">
+          <label>Border Radius: <span id="val-radius">16px</span></label>
+          <input type="range" class="lab-slider" id="control-radius" min="0" max="40" value="16">
+        </div>
+
+        <div class="lab-control-group">
+          <label>Color Theme Preset</label>
+          <div class="color-presets">
+            <button class="preset-btn preset-purple active" data-preset="purple" aria-label="Purple theme"></button>
+            <button class="preset-btn preset-cyan" data-preset="cyan" aria-label="Cyan theme"></button>
+            <button class="preset-btn preset-emerald" data-preset="emerald" aria-label="Emerald theme"></button>
+            <button class="preset-btn preset-sunset" data-preset="sunset" aria-label="Sunset theme"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-display">
+        <div class="lab-display-bg-dots"></div>
+        
+        <!-- Live Custom Card -->
+        <div class="mock-card" id="preview-card">
+          <div class="mock-card-glow" id="preview-card-glow"></div>
+          <div class="mock-card-header">
+            <div class="mock-card-icon" id="preview-card-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.07 19.58 10.47 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
+            </div>
+            <div>
+              <div class="mock-card-title">Interactive Card</div>
+              <div class="mock-card-subtitle">Engineered by Ahad</div>
+            </div>
+          </div>
+          <div class="mock-card-body">
+            This card responds dynamically as you drag sliders and switch colors on the left panel. Observe the border shadow, radius transitions, and background blur!
+          </div>
+          <div class="mock-card-footer">
+            <span class="mock-card-tag">Interactive</span>
+            <button class="mock-card-btn" id="preview-card-btn">Click Me</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PROJECTS SECTION -->
+  <section class="id-reveal" id="projects">
+    <div class="section-header">
+      <h2>Selected Projects</h2>
+      <p>Things I've Created</p>
+    </div>
+
+    <div class="projects-grid">
+      <!-- Project 1: Shopping Website -->
+      <div class="glass-panel project-card">
+        <div class="project-preview">
+          <div class="project-preview-icon">
+            <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+          </div>
+        </div>
+        <h3>Responsive Shopping Website</h3>
+        <div class="project-tags">
+          <span class="project-tag">JavaScript</span>
+          <span class="project-tag">React.js</span>
+          <span class="project-tag">CSS3</span>
+          <span class="project-tag">UI/UX</span>
+        </div>
+        <p>
+          Built a completely responsive shopping web interface using React.js, featuring a clean layout, dynamic search/filter, and a robust cart state management system.
+        </p>
+        <div class="project-links">
+          <a href="https://github.com/kmahad/shopping" target="_blank" class="project-link">
+            <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Project 2: AI Smart Attendance -->
+      <div class="glass-panel project-card">
+        <div class="project-preview">
+          <div class="project-preview-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 11.75c-.69 0-1.25.56-1.25 1.25s.56 1.25 1.25 1.25 1.25-.56 1.25-1.25-.56-1.25-1.25-1.25zm6 0c-.69 0-1.25.56-1.25 1.25s.56 1.25 1.25 1.25 1.25-.56 1.25-1.25-.56-1.25-1.25-1.25zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8 0-.29.02-.58.05-.86 2.36-1.05 4.23-2.98 5.21-5.37C11.07 8.33 14.05 10 17.42 10c.78 0 1.53-.09 2.25-.26.21.71.33 1.47.33 2.26 0 4.41-3.59 8-8 8z"/></svg>
+          </div>
+        </div>
+        <h3>AI Smart Attendance System</h3>
+        <div class="project-tags">
+          <span class="project-tag">HTML</span>
+          <span class="project-tag">AI / ML</span>
+          <span class="project-tag">Computer Vision</span>
+        </div>
+        <p>
+          An AI-powered attendance system that uses facial recognition and computer vision to automate the attendance tracking process, improving accuracy and reducing manual effort.
+        </p>
+        <div class="project-links">
+          <a href="https://github.com/kmahad/AI_C_ATTENDENCE" target="_blank" class="project-link">
+            <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Project 3: Language Translation ML -->
+      <div class="glass-panel project-card">
+        <div class="project-preview">
+          <div class="project-preview-icon">
+            <svg viewBox="0 0 24 24"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>
+          </div>
+        </div>
+        <h3>Language Translation using ML</h3>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">Machine Learning</span>
+          <span class="project-tag">NLP</span>
+        </div>
+        <p>
+          A machine learning-powered language translation tool built with Python, leveraging trained datasets to translate text between multiple languages with high accuracy.
+        </p>
+        <div class="project-links">
+          <a href="https://github.com/kmahad/Language-translation-using-ML-model" target="_blank" class="project-link">
+            <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Project 4: Recipe Explorer -->
+      <div class="glass-panel project-card">
+        <div class="project-preview">
+          <div class="project-preview-icon">
+            <svg viewBox="0 0 24 24"><path d="M8.1 13.34l2.83-2.83L3.91 3.5c-1.56 1.56-1.56 4.09 0 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.2-1.1-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z"/></svg>
+          </div>
+        </div>
+        <h3>Recipe Explorer</h3>
+        <div class="project-tags">
+          <span class="project-tag">PHP</span>
+          <span class="project-tag">Web App</span>
+          <span class="project-tag">Full Stack</span>
+        </div>
+        <p>
+          A full-stack recipe browsing web application built with PHP, allowing users to discover, search, and explore recipes with a clean, user-friendly interface.
+        </p>
+        <div class="project-links">
+          <a href="https://github.com/kmahad/recipe-explorer" target="_blank" class="project-link">
+            <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Project 5: Language Translator v2 -->
+      <div class="glass-panel project-card">
+        <div class="project-preview">
+          <div class="project-preview-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 5h-9.12L10 2H4c-1.1 0-1.99.9-1.99 2L2 19c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-2 8h-2v2c0 .55-.45 1-1 1s-1-.45-1-1v-2h-2c-.55 0-1-.45-1-1s.45-1 1-1h2V9c0-.55.45-1 1-1s1 .45 1 1v2h2c.55 0 1 .45 1 1s-.45 1-1 1z"/></svg>
+          </div>
+        </div>
+        <h3>Language Translator v2</h3>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">NLP</span>
+          <span class="project-tag">Deep Learning</span>
+        </div>
+        <p>
+          An improved version of the language translation engine with enhanced model architecture, better dataset handling, and improved translation accuracy across multiple language pairs.
+        </p>
+        <div class="project-links">
+          <a href="https://github.com/kmahad/Language-translator-v2" target="_blank" class="project-link">
+            <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Project 6: ML Experiments -->
+      <div class="glass-panel project-card">
+        <div class="project-preview">
+          <div class="project-preview-icon">
+            <svg viewBox="0 0 24 24"><path d="M19.8 18.4L14 10.67V6.5l1.35-1.69c.26-.33.03-.81-.39-.81H9.04c-.42 0-.65.48-.39.81L10 6.5v4.17L4.2 18.4c-.49.66-.02 1.6.8 1.6h14c.82 0 1.29-.94.8-1.6z"/></svg>
+          </div>
+        </div>
+        <h3>ML Experiments</h3>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">Machine Learning</span>
+          <span class="project-tag">Data Science</span>
+        </div>
+        <p>
+          A collection of machine learning experiments and models covering classification, regression, and data analysis techniques using Python and popular ML libraries.
+        </p>
+        <div class="project-links">
+          <a href="https://github.com/kmahad/ml" target="_blank" class="project-link">
+            <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Project 7: Offline AI -->
+      <div class="glass-panel project-card">
+        <div class="project-preview">
+          <div class="project-preview-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zM9.5 13.5l-3 3.99L5 15.99l4-5 3 3.01 4-5.01L19 14z"/></svg>
+          </div>
+        </div>
+        <h3>Offline AI Assistant</h3>
+        <div class="project-tags">
+          <span class="project-tag">AI</span>
+          <span class="project-tag">Local Inference</span>
+          <span class="project-tag">Privacy-First</span>
+        </div>
+        <p>
+          An offline-capable AI assistant designed to run locally without internet connectivity, prioritizing user privacy and enabling AI-powered features in disconnected environments.
+        </p>
+        <div class="project-links">
+          <a href="https://github.com/kmahad/offline-AI" target="_blank" class="project-link">
+            <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Project 8: Recipe Book -->
+      <div class="glass-panel project-card">
+        <div class="project-preview">
+          <div class="project-preview-icon">
+            <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+          </div>
+        </div>
+        <h3>Recipe Book</h3>
+        <div class="project-tags">
+          <span class="project-tag">Web App</span>
+          <span class="project-tag">CRUD</span>
+          <span class="project-tag">Full Stack</span>
+        </div>
+        <p>
+          A digital recipe book application for organizing, storing, and managing personal recipe collections with an intuitive interface for adding, editing, and browsing recipes.
+        </p>
+        <div class="project-links">
+          <a href="https://github.com/kmahad/recipebook" target="_blank" class="project-link">
+            <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CERTIFICATIONS CAROUSEL -->
+    <div style="margin-top: 6rem;">
+      <h3 style="font-size: 1.8rem; text-align: center; margin-bottom: 2.5rem; font-family: var(--font-heading);">
+        Certifications & Workshops
+      </h3>
+      
+      <div class="certifications-carousel-container">
+        <div class="certifications-track" id="certifications-track">
+          <!-- Cert 1 -->
+          <div class="glass-panel cert-card">
+            <div class="cert-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+            </div>
+            <div class="cert-info">
+              <h3>Web App Development using React.js</h3>
+              <p>Code Lab Systems</p>
+            </div>
+          </div>
+          <!-- Cert 2 -->
+          <div class="glass-panel cert-card">
+            <div class="cert-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+            </div>
+            <div class="cert-info">
+              <h3>Webinar on Generative AI</h3>
+              <p>NXT Wave</p>
+            </div>
+          </div>
+          <!-- Cert 3 -->
+          <div class="glass-panel cert-card">
+            <div class="cert-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+            </div>
+            <div class="cert-info">
+              <h3>5-Day Workshop: Work Training</h3>
+              <p>Magic Bus Foundation</p>
+            </div>
+          </div>
+          <!-- Cert 4 -->
+          <div class="glass-panel cert-card">
+            <div class="cert-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+            </div>
+            <div class="cert-info">
+              <h3>Excel Essential Training</h3>
+              <p>Microsoft 365</p>
+            </div>
+          </div>
+          <!-- Cert 5 -->
+          <div class="glass-panel cert-card">
+            <div class="cert-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+            </div>
+            <div class="cert-info">
+              <h3>Excel Formulas and Functions Quick Tips</h3>
+              <p>LinkedIn Learning</p>
+            </div>
+          </div>
+          <!-- Cert 6 -->
+          <div class="glass-panel cert-card">
+            <div class="cert-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+            </div>
+            <div class="cert-info">
+              <h3>Excel Introduction to Formatting</h3>
+              <p>LinkedIn Learning</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-controls">
+        <button class="carousel-btn" id="carousel-prev" aria-label="Previous certificates">
+          <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+        </button>
+        <div class="carousel-dots" id="carousel-dots">
+          <!-- Dots will be generated by JS -->
+        </div>
+        <button class="carousel-btn" id="carousel-next" aria-label="Next certificates">
+          <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CONTACT SECTION -->
+  <section class="id-reveal" id="contact">
+    <div class="section-header">
+      <h2>Get In Touch</h2>
+      <p>Let's Start a Conversation</p>
+    </div>
+
+    <div class="contact-container">
+      <div class="contact-info-column">
+        <div class="contact-info-heading">
+          <h3>Let's collaborate on something awesome.</h3>
+          <p>Whether you want to discuss a front-end position, a UI/UX layout design, or simply say hi, feel free to reach out!</p>
+        </div>
+
+        <div class="contact-details">
+          <!-- Item 1: Email -->
+          <div class="contact-detail-item">
+            <div class="contact-detail-icon">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </div>
+            <div class="contact-detail-content">
+              <span>Send an Email</span>
+              <a href="mailto:kmahad8050@gmail.com">kmahad8050@gmail.com</a>
+            </div>
+          </div>
+          
+          <!-- Item 2: Phone -->
+          <div class="contact-detail-item">
+            <div class="contact-detail-icon">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            </div>
+            <div class="contact-detail-content">
+              <span>Call Me</span>
+              <p>+91 8050476717</p>
+            </div>
+          </div>
+
+          <!-- Item 3: GitHub -->
+          <div class="contact-detail-item">
+            <div class="contact-detail-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </div>
+            <div class="contact-detail-content">
+              <span>View on GitHub</span>
+              <a href="https://github.com/kmahad" target="_blank">github.com/kmahad</a>
+            </div>
+          </div>
+
+          <!-- Item 4: LinkedIn -->
+          <div class="contact-detail-item">
+            <div class="contact-detail-icon">
+              <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </div>
+            <div class="contact-detail-content">
+              <span>Connect on LinkedIn</span>
+              <a href="https://www.linkedin.com/in/k-mohammed-ahad-03590323" target="_blank">k-mohammed-ahad-03590323</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel">
+        <form class="contact-form" id="contact-form" action="#" method="POST">
+          <div class="form-group">
+            <input type="text" class="form-input" id="form-name" placeholder=" " required>
+            <label class="form-label" for="form-name">Your Name</label>
+          </div>
+
+          <div class="form-group">
+            <input type="email" class="form-input" id="form-email" placeholder=" " required>
+            <label class="form-label" for="form-email">Your Email</label>
+          </div>
+
+          <div class="form-group">
+            <input type="text" class="form-input" id="form-subject" placeholder=" " required>
+            <label class="form-label" for="form-subject">Subject</label>
+          </div>
+
+          <div class="form-group">
+            <textarea class="form-input" id="form-message" placeholder=" " required></textarea>
+            <label class="form-label" for="form-message">Message</label>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="align-self: flex-start;">Send Message</button>
+          
+          <div class="form-status" id="form-status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <a href="#home" class="footer-logo">KM Ahad</a>
+      <div class="footer-socials">
+        <a href="https://github.com/kmahad" target="_blank" aria-label="GitHub">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/k-mohammed-ahad-03590323" target="_blank" aria-label="LinkedIn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+          </svg>
+        </a>
+        <a href="mailto:kmahad8050@gmail.com" aria-label="Email">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+        </a>
+      </div>
+      <p class="footer-text">&copy; 2026 K Mohammed Ahad. All Rights Reserved. Crafted with passion & design details.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
