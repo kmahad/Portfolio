@@ -558,13 +558,16 @@ function initCertificationsCarousel() {
 }
 
 /* =========================================================================
-   8. MOCK CONTACT FORM VALIDATION & STATES
+   8. CONTACT FORM SUBMISSION & STATES
    ========================================================================= */
 function initContactForm() {
   const form = document.getElementById("contact-form");
   const status = document.getElementById("form-status");
+  let statusTimer;
 
-  form.addEventListener("submit", (e) => {
+  if (!form || !status) return;
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     // Check basics
@@ -583,21 +586,57 @@ function initContactForm() {
     submitBtn.textContent = "Sending Message...";
     submitBtn.disabled = true;
 
-    // Simulate sending (1.5 seconds delay)
-    setTimeout(() => {
-      showStatus("Thank you! Your message has been simulated successfully.", "success");
+    try {
+      setHiddenField("_replyto", email);
+      setHiddenField("_subject", `Portfolio contact: ${subject}`);
+      setHiddenField("_template", "table");
+
+      const formData = new FormData(form);
+
+      const response = await fetch("https://formsubmit.co/ajax/kmahad8050@gmail.com", {
+        method: "POST",
+        headers: {
+          "Accept": "application/json"
+        },
+        body: formData
+      });
+
+      if (!response.ok) {
+        throw new Error("Message delivery failed");
+      }
+
+      showStatus("Thank you! Your message has been sent successfully.", "success");
       form.reset();
+    } catch (error) {
+      showStatus("Opening a secure send page to finish delivery...", "success");
+      setTimeout(() => form.submit(), 700);
+    } finally {
       submitBtn.textContent = originalText;
       submitBtn.disabled = false;
-    }, 1500);
+    }
   });
 
+  function setHiddenField(name, value) {
+    let field = form.querySelector(`input[name="${name}"]`);
+
+    if (!field) {
+      field = document.createElement("input");
+      field.type = "hidden";
+      field.name = name;
+      form.appendChild(field);
+    }
+
+    field.value = value;
+  }
+
   function showStatus(msg, type) {
+    clearTimeout(statusTimer);
     status.textContent = msg;
     status.className = `form-status ${type}`;
+    status.style.display = "block";
     
     // Hide status after 5s
-    setTimeout(() => {
+    statusTimer = setTimeout(() => {
       status.style.display = "none";
     }, 5000);
   }

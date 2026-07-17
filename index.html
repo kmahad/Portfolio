@@ -746,24 +746,27 @@
       </div>
 
       <div class="glass-panel">
-        <form class="contact-form" id="contact-form" action="#" method="POST">
+        <form class="contact-form" id="contact-form" action="https://formsubmit.co/kmahad8050@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New portfolio contact message">
+          <input type="hidden" name="_template" value="table">
+
           <div class="form-group">
-            <input type="text" class="form-input" id="form-name" placeholder=" " required>
+            <input type="text" class="form-input" id="form-name" name="name" placeholder=" " autocomplete="name" required>
             <label class="form-label" for="form-name">Your Name</label>
           </div>
 
           <div class="form-group">
-            <input type="email" class="form-input" id="form-email" placeholder=" " required>
+            <input type="email" class="form-input" id="form-email" name="email" placeholder=" " autocomplete="email" required>
             <label class="form-label" for="form-email">Your Email</label>
           </div>
 
           <div class="form-group">
-            <input type="text" class="form-input" id="form-subject" placeholder=" " required>
+            <input type="text" class="form-input" id="form-subject" name="subject" placeholder=" " required>
             <label class="form-label" for="form-subject">Subject</label>
           </div>
 
           <div class="form-group">
-            <textarea class="form-input" id="form-message" placeholder=" " required></textarea>
+            <textarea class="form-input" id="form-message" name="message" placeholder=" " required></textarea>
             <label class="form-label" for="form-message">Message</label>
           </div>
 
